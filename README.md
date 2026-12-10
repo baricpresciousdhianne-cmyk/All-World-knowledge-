@@ -1,32 +1,27 @@
+# WORLD KNOWLEDGE — populated textbook and quiz release
 
-WORLD KNOWLEDGE — Android starter project
-This is a working, mobile-friendly offline-first web app (PWA starter), not a signed Android APK/AAB and not yet a Play Store release.
-Included
-Searchable subject directory
-Saved collections using local device storage
-A simple practice quiz
-Service worker caching for offline use after the first successful load
-No login, payment processing, analytics, or external content downloads
-Test on your Android phone with Acode
-Extract this ZIP into a folder.
-Open index.html in Acode and preview it in a browser.
-Test search, subject cards, saved collections and quiz.
-For offline PWA testing, host the folder over HTTPS (for example, GitHub Pages). Service workers generally do not work from a file:// preview.
-Put the project on GitHub / Replit
-Create a GitHub repository and upload all files in this folder.
-In Replit, create/import a project from the GitHub repository.
-Deploy as a static site. Use the HTTPS URL to test installability and offline caching.
-Wrap as an Android app
-Use Kodular's Web Viewer component with your hosted HTTPS app URL for a quick wrapper prototype. For a production Play Store app, use a proper Android project in AndroidIDE/Android Studio with a WebView or native UI, a stable package ID, app icon, versioning, privacy disclosures, and tested offline behavior. A thin website wrapper may not meet Google Play quality requirements on its own.
-Before Google Play submission
-Create/verify your Google Play Console developer account.
-Confirm current target API, app bundle (AAB), testing-track, identity, and policy requirements in Play Console.
-Build and test a signed Android App Bundle; do not upload an unsigned debug APK.
-Publish a privacy policy if required by the data practices and complete Data safety, content rating, ads, and app access declarations accurately.
-Do not add paid subscriptions or lifetime purchases until a compliant billing flow and entitlement validation are implemented. This starter has no payment processing.
-Add substantial, accurate learning content only when you have rights to distribute it.
-Important limitations
-This starter is a prototype, not a finished commercial education platform.
-It does not contain thousands of complete lessons or books.
-It does not implement accounts, cloud sync, subscriptions, lifetime purchases, ads, or server-side security.
-No app can be guaranteed immediate Play Store approval.
+## Content included in this release
+- **42 learning collections** covering world knowledge and academic subjects/courses.
+- **252 readable introductory chapters** (six per collection).
+- **1,008 practice questions** (six per collection for each of four year levels).
+- Every quiz question has four choices, an answer key, and an explanation.
+- Chapter learning objectives, lesson sections, key terms, and review questions.
+- Reader chapter navigation, local completion marking, quiz scoring, search, bookmarks, and offline caching.
+
+## Important
+This is a real populated starter library, not a blank template. However, the current question bank is **6 questions per collection/year, not 1,000**. The app displays the actual count and identifies 1,000 as the target. Expanding every one of the 42 collections to 1,000 per year requires 168,000 questions; those must be created, reviewed, and tested in batches. Do not treat generated practice questions as official board examinations or accredited course assessments.
+
+The chapters are introductory learning material and study notes, not complete university textbooks or official syllabi. For deeper academic study, each chapter should be expanded with worked examples, exercises, diagrams, and references to authoritative/openly licensed textbooks. Medical, legal, engineering, aviation, and other professional content requires expert review before real-world use.
+
+## Project structure
+- `index.html` — mobile interface
+- `app.js` — reader, quiz engine, search and progress
+- `data/textbooks.json` — chapter content for all collections
+- `data/quiz-banks.json` — quiz questions by collection and year
+- `sw.js` — offline cache
+- `manifest.webmanifest` — installable PWA metadata
+
+## Install on Android
+Upload all project files and folders to the root of the GitHub repository on `main`. Enable GitHub Pages using `main` and `/(root)`. Open the HTTPS Pages URL in Chrome, choose **Add to Home screen / Install app**, and open it once online before testing offline.
+
+This is a Progressive Web App, not an APK/AAB. A separate Android packaging/build process, app icons, privacy policy, testing, and Play Console setup are still required. Payment processing is not included.

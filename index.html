@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a33">
+  <meta name="description" content="WORLD KNOWLEDGE — explore academic subjects, professions, world facts and learning activities.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>WORLD KNOWLEDGE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1224;--surface:#121d35;--surface2:#192744;--line:#2b3b5c;--text:#f4f6fc;--muted:#aebbd3;--accent:#9bc0ff;--accent2:#c6a7ff;--good:#91d6b0}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.top{padding:22px 17px 18px;background:linear-gradient(135deg,#203d6b,#111b34);border-bottom:1px solid var(--line)}
+    .top-inner,main{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:32px}.brand h1{font-size:23px;line-height:1.1;margin:0}.brand p{font-size:13px;color:var(--muted);margin:5px 0 0}
+    main{padding:17px}.welcome{margin:5px 0 16px}.welcome h2{font-size:21px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+    .search-wrap{display:flex;gap:8px}.search{min-width:0;flex:1;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#0e1830;color:white}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:13px 0 4px}.tab,.chip{white-space:nowrap;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:9px 13px;border-radius:999px;font-size:13px}.tab.active{background:#31588f;border-color:#6e96d0}
+    .stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stat{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:7px 10px;border-radius:10px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 11px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.card{min-height:138px;text-align:left;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--text);transition:transform .15s,border-color .15s}.card:active{transform:scale(.98)}.card:hover{border-color:#6688bf}.emoji{font-size:25px}.card strong{display:block;font-size:14px;margin:7px 0 4px}.card small{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+    .panel{display:none;margin:16px 0;padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}.panel.show{display:block}.panel h2{margin:8px 0;font-size:20px}.panel h3{font-size:15px;margin:18px 0 7px}.panel p,.panel li{color:#d8e2f4}.panel li{margin:6px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.primary{border:0;background:#315c9d;color:#fff;padding:11px 14px;border-radius:11px}.secondary{border:1px solid var(--line);background:var(--surface2);color:#fff;padding:10px 13px;border-radius:11px}
+    .quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:12px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);color:white}.quiz-option:focus,.tab:focus,.card:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px}
+    .result{padding:12px;border-radius:11px;background:#17372f;color:#d8ffea;margin-top:10px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+    footer{max-width:1050px;margin:auto;padding:25px 17px 35px;color:var(--muted);font-size:12px}
+
+    .reader-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .reader-tools select{min-width:0;flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:white}
+    .lesson{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:13px;background:#101a30}
+    .lesson h3{margin:0 0 9px}.lesson p{line-height:1.75}.lesson .key{color:#c6d9ff}
+    .bank-count{font-size:13px;color:var(--muted);margin:8px 0}
+    #contentStatus{flex-basis:100%;color:#b9d5ff}
+    .reader-nav{display:flex;gap:8px;flex-wrap:wrap}
+    @media(min-width:700px){.top{padding:28px 24px}.brand h1{font-size:27px}main{padding:24px}.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo">🌍</span><div><h1>WORLD KNOWLEDGE</h1><p>Learn widely. Think clearly. Keep discovering.</p></div></div>
+</div></header>
+<main>
+  <section class="welcome"><h2>Your global learning library</h2><p>Read chapter-based study lessons, review key terms, and practice quizzes by subject, course, and academic year.</p></section>
+  <div class="search-wrap"><input id="search" class="search" type="search" placeholder="Search subjects, courses, careers or topics…" aria-label="Search the library"></div>
+  <nav class="tabs" aria-label="Library filters">
+    <button class="tab active" data-view="all">All collections</button>
+    <button class="tab" data-view="general">World knowledge</button>
+    <button class="tab" data-view="courses">Academic courses</button>
+    <button class="tab" data-view="careers">Careers & skills</button>
+    <button class="tab" data-view="saved">Saved</button>
+  </nav>
+  <div class="stats"><span class="stat" id="contentStatus">Loading textbooks and quizzes…</span><span class="stat" id="collectionCount">0 collections</span><span class="stat">Offline-ready after first visit</span><span class="stat" id="progressStat">0 completed lessons</span></div>
+  <section id="detail" class="panel" aria-live="polite"></section>
+  <section class="section-head"><h2 id="listTitle">Explore all collections</h2><span class="muted" id="listHint">Choose a collection to begin</span></section>
+  <section id="grid" class="grid"></section>
+  <section class="section-head"><h2>Study tools</h2></section>
+  <div class="grid">
+    <button class="card" id="quizHome"><span class="emoji">📝</span><strong>Quiz library</strong><small>Choose a category and year, then practice available questions.</small></button>
+    <button class="card" id="reviewHome"><span class="emoji">📚</span><strong>Textbook reader</strong><small>Open a collection and read its chapter lessons.</small></button>
+    <button class="card" id="progressHome"><span class="emoji">📈</span><strong>Learning progress</strong><small>See the lessons you marked complete.</small></button>
+  </div>
+</main>
+<footer>WORLD KNOWLEDGE · Textbook and quiz library. Question-bank counts show only questions actually included in the app. Educational content does not replace accredited instruction, professional advice or official qualifications.</footer>
+<script src="./app.js"></script>
+</body>
+</html>
